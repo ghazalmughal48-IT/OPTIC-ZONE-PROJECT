@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - OpticZone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  
+  <nav class="navbar">
+    <div class="logo">OpticZone</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="glasses.html">Glasses</a></li>
+      <li><a href="lenses.html">Lenses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li>
+        <a href="#" onclick="openCart(); return false;" style="position:relative; display:flex; align-items:center; gap:4px;">
+          🛒 Cart
+          <span class="cart-badge" style="display:none; position:absolute; top:-8px; right:-14px; background:#e94560; color:white; border-radius:50%; width:18px; height:18px; font-size:11px; align-items:center; justify-content:center; font-weight:700;">0</span>
+        </a>
+      </li>
+      <li><a href="signup.html" class="btn-signup active">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="form-section">
+    <div class="form-box">
+      <h2>Create Account</h2>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" placeholder="03XX-XXXXXXX" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password" />
+      </div>
+
+      <div class="form-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" placeholder="Re-enter password" />
+      </div>
+
+      <button class="form-submit" onclick="handleSignup()">Create Account</button>
+
+      <div class="success-msg" id="signupSuccess">
+        ✅ Account created successfully! You can now login.
+      </div>
+
+      <div class="form-footer">
+        Already have an account? <a href="login.html">Login here</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <p>© 2026 OpticZone. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleSignup() {
+      var name = document.getElementById('name').value;
+      var email = document.getElementById('email').value;
+      var phone = document.getElementById('phone').value;
+      var password = document.getElementById('password').value;
+      var confirm = document.getElementById('confirm').value;
+
+      if (name === '' || email === '' || phone === '' || password === '') {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      if (password !== confirm) {
+        alert('Passwords do not match!');
+        return;
+      }
+
+      document.getElementById('signupSuccess').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

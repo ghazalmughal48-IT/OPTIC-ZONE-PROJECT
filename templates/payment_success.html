@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Status - OpticZone{% endblock %}
+
+{% block content %}
+<section class="form-section">
+  <div class="form-box" style="text-align:center;max-width:650px;margin:auto;">
+    {% if success %}
+      <div style="font-size:64px;margin-bottom:16px;">&#10003;</div>
+
+      {% if payment_submitted %}
+        <h2>Payment Proof Submitted</h2>
+        <p style="color:#555;line-height:1.6;margin:16px 0 10px;">
+          Your payment record has been sent to the OpticZone admin for verification.
+        </p>
+        <p style="font-weight:700;color:#1a1a2e;">
+          Order ID: {{ order_id }}
+        </p>
+        <p style="color:#777;line-height:1.6;">
+          Admin will check your EasyPaisa/JazzCash screenshot and confirm the payment.
+        </p>
+      {% else %}
+        <h2>Payment Confirmed</h2>
+        <p style="color:#555;line-height:1.6;margin:16px 0 24px;">
+          {{ message }}
+        </p>
+      {% endif %}
+
+      <a href="{% url 'home' %}" class="form-submit" style="display:inline-block;text-decoration:none;">
+        Continue Shopping
+      </a>
+    {% else %}
+      <h2>Payment Not Completed</h2>
+      <p style="color:#555;line-height:1.6;margin:16px 0 24px;">
+        {{ message }}
+      </p>
+      <a href="{% url 'home' %}" class="form-submit" style="display:inline-block;text-decoration:none;">
+        Return Home
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if ({% if success %}true{% else %}false{% endif %}) {
+      if (typeof window.clearCart === 'function') {
+        window.clearCart();
+      } else {
+        const userKey = window.OPTICZONE_USER_ID
+          ? 'opticzone_cart_user_' + window.OPTICZONE_USER_ID
+          : 'opticzone_cart_guest';
+
+        localStorage.removeItem(userKey);
+        localStorage.removeItem('opticzone_cart_guest');
+
+        document.querySelectorAll('.cart-badge').forEach(b => {
+          b.textContent = '0';
+          b.style.display = 'none';
+        });
+      }
+    }
+  });
+</script>
+{% endblock %}

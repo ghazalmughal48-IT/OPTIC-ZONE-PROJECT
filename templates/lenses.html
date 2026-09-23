@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Contact Lenses - OpticZone{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>Contact Lenses</h1>
+    <p>15 high-quality lenses — daily, weekly & monthly</p>
+  </div>
+  <section class="products-section">
+    <div class="products-grid">
+      {% for product in products %}
+      <div class="product-card" onclick="openProductDetail('{{ product.name }}', {{ product.price }}, '{{ product.image }}', '{{ product.rating }}')" style="cursor:pointer;">
+        <img src="{{ product.image }}" alt="{{ product.name }}" />
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <div class="price">Rs. {{ product.price|intcomma }}<div style="font-size:12px;color:#666;margin-top:5px;">Stock: {{ product.stock }}</div> / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('{{ product.name }}', {{ product.price }}, '{{ product.image }}')">Add to Cart</button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

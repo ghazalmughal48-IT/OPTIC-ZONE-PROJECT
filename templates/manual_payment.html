@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Manual Payment - OpticZone{% endblock %}
+
+{% block content %}
+<section class="form-section">
+  <div class="form-box" style="max-width:760px;margin:auto;">
+    <h2 style="text-align:center;color:#1a1a2e;">Complete Your Payment</h2>
+
+    <p style="text-align:center;color:#666;line-height:1.6;">
+      Transfer the exact amount through EasyPaisa or JazzCash and upload
+      the payment screenshot as proof.
+    </p>
+
+    <div style="background:#f5f7fb;border-radius:12px;padding:20px;margin:20px 0;">
+      <h3 style="margin-top:0;">Payment Details</h3>
+
+      <p><strong>Name:</strong> Moeez Ahmad</p>
+      <p><strong>Account / Mobile No:</strong> 03048454488</p>
+
+      <div style="margin-top:18px;padding-top:15px;border-top:1px solid #ddd;">
+        <strong>Order Total:</strong>
+        <span style="font-size:24px;color:#e94560;font-weight:700;">
+          Rs. {{ checkout.total_amount|floatformat:0 }}
+        </span>
+      </div>
+    </div>
+
+    <form method="post"
+          action="{% url 'submit_manual_payment' %}"
+          enctype="multipart/form-data">
+
+      {% csrf_token %}
+
+      <input type="hidden" name="checkout_id" value="{{ checkout_id }}">
+
+      <label style="display:block;margin:15px 0 8px;font-weight:600;">
+        Select Payment Method
+      </label>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <label style="border:1px solid #ddd;border-radius:10px;padding:15px;cursor:pointer;">
+          <input type="radio" name="payment_method" value="EasyPaisa" required>
+          EasyPaisa
+        </label>
+
+        <label style="border:1px solid #ddd;border-radius:10px;padding:15px;cursor:pointer;">
+          <input type="radio" name="payment_method" value="JazzCash" required>
+          JazzCash
+        </label>
+      </div>
+
+      <label for="phone" style="display:block;margin:18px 0 8px;font-weight:600;">
+        Phone Number
+      </label>
+      <input id="phone" type="tel" name="phone"
+             placeholder="03XXXXXXXXX"
+             value="{{ checkout.phone|default:'' }}"
+             required>
+
+      <label for="address" style="display:block;margin:18px 0 8px;font-weight:600;">
+        Complete Delivery Address
+      </label>
+      <textarea id="address" name="address"
+                rows="4"
+                placeholder="Enter your complete delivery address"
+                required>{{ checkout.address|default:'' }}</textarea>
+
+      <label for="payment_screenshot"
+             style="display:block;margin:18px 0 8px;font-weight:600;">
+        Payment Screenshot / Proof
+      </label>
+
+      <input id="payment_screenshot"
+             type="file"
+             name="payment_screenshot"
+             accept="image/jpeg,image/png,image/webp"
+             required>
+
+      <p style="font-size:13px;color:#777;line-height:1.5;">
+        Upload a clear screenshot of your successful EasyPaisa/JazzCash
+        transaction. JPG, PNG or WEBP only; maximum 5MB.
+      </p>
+
+      <button type="submit"
+              class="form-submit"
+              style="width:100%;margin-top:12px;">
+        Submit Payment Proof
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpticZone Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#202124}header{position:sticky;top:0;z-index:10;background:#17172b;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}header a{color:#fff;text-decoration:none}.wrap{max-width:1500px;margin:auto;padding:22px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav a{background:#fff;padding:9px 13px;border-radius:7px;text-decoration:none;color:#17172b;border:1px solid #ddd}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}.card{background:#fff;padding:18px;border-radius:10px;border:1px solid #e1e4e8}.card b{font-size:25px}.section{background:#fff;border:1px solid #e1e4e8;border-radius:10px;padding:18px;margin:20px 0;overflow:auto}.section h2{margin-top:0}.flash{padding:10px 12px;background:#fff;border-left:4px solid #555;margin:8px 0}.table{width:100%;border-collapse:collapse;min-width:850px}.table th,.table td{padding:9px;border:1px solid #ddd;text-align:left;vertical-align:top}.table th{background:#eef0f2}.table input,.table select,.table textarea{padding:7px;border:1px solid #bbb;border-radius:5px}.table input{width:90px}.table textarea{width:260px;min-height:65px}.btn{border:0;border-radius:5px;padding:7px 10px;cursor:pointer;background:#222;color:#fff}.btn.danger{background:#a71930}.btn.secondary{background:#666}.inline{display:inline-block;margin:2px}.muted{font-size:12px;color:#666}.reply{min-width:300px}.email{word-break:break-all}.actions{white-space:nowrap}.reply-history{font-size:12px;background:#f7f7f7;padding:7px;margin-top:6px}
+</style>
+</head>
+<body>
+<header><strong>OpticZone: MongoDB Admin</strong><a href="{% url 'admin_logout' %}">Logout</a></header>
+<div class="wrap">
+<div class="nav"><a href="#products">Products</a><a href="#orders">Orders</a><a href="#users">Users</a><a href="#messages">Messages / Replies</a><a href="#carts">Carts</a></div>
+{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+<div class="cards"><div class="card">Users<br><b>{{ counts.users }}</b></div><div class="card">Products<br><b>{{ counts.products }}</b></div><div class="card">Orders<br><b>{{ counts.orders }}</b></div><div class="card">Messages<br><b>{{ counts.contacts }}</b></div><div class="card">Carts<br><b>{{ counts.carts }}</b></div></div>
+
+<section class="section" id="products"><h2>Products: full management</h2><p class="muted">Stock limit: 0 to 100 only.</p><table class="table"><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+{% for p in products %}<tr><td>{{ p.product_id }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td><td colspan="2"><form class="inline" method="post" action="{% url 'admin_product_update' %}">{% csrf_token %}<input type="hidden" name="product_id" value="{{ p.product_id }}"><label>Price <input type="number" step="0.01" name="price" value="{{ p.price }}"></label> <label>Stock <input type="number" name="stock" value="{{ p.stock }}" min="0" max="100"></label> <button class="btn" type="submit">Save</button></form></td><td class="actions"><form class="inline" method="post" action="{% url 'admin_product_delete' %}" onsubmit="return confirm('Delete this product?')">{% csrf_token %}<input type="hidden" name="product_id" value="{{ p.product_id }}"><button class="btn danger">Delete</button></form></td></tr>{% endfor %}
+</table></section>
+
+<section class="section" id="orders"><h2>Orders: payment verification + status</h2><table class="table"><tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Proof</th><th>Status</th><th>Actions</th></tr>
+{% for o in orders %}<tr>
+<td><strong>{{ o.order_id }}</strong></td>
+<td>{{ o.full_name }}<br><span class="email">{{ o.email }}</span><br>{{ o.phone }}<br><span class="muted">{{ o.address }}</span></td>
+<td>Rs. {{ o.total_amount }}</td>
+<td>
+<strong>{{ o.payment_method|default:"Manual Payment" }}</strong><br>
+{{ o.payment_status }}
+{% if o.payment_status == 'Payment Submitted' %}
+<div style="margin-top:7px;">
+<form class="inline" method="post" action="{% url 'admin_payment_confirm' %}">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.order_id }}"><input type="hidden" name="payment_action" value="confirm"><button class="btn" type="submit">Confirm Payment</button></form>
+<form class="inline" method="post" action="{% url 'admin_payment_confirm' %}">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.order_id }}"><input type="hidden" name="payment_action" value="reject"><button class="btn danger" type="submit">Reject</button></form>
+</div>
+{% endif %}
+</td>
+<td>
+{% if o.payment_screenshot %}<a href="{{ o.payment_screenshot }}" target="_blank" rel="noopener">📷 View Screenshot</a>{% else %}<span class="muted">No screenshot</span>{% endif %}
+</td>
+<td>{{ o.order_status }}</td>
+<td class="actions">
+<form class="inline" method="post" action="{% url 'admin_order_status' %}">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.order_id }}"><select name="status">{% for s in order_statuses %}<option value="{{ s }}" {% if s == o.order_status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn">Save</button></form>
+<form class="inline" method="post" action="{% url 'admin_order_delete' %}" onsubmit="return confirm('Delete this order?')">{% csrf_token %}<input type="hidden" name="order_id" value="{{ o.order_id }}"><button class="btn danger">Delete</button></form>
+</td>
+</tr>{% endfor %}
+</table></section>
+
+<section class="section" id="users"><h2>Users: enable/disable/delete</h2><table class="table"><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Active</th><th>Actions</th></tr>
+{% for u in users %}<tr><td>{{ u.django_user_id }}</td><td>{{ u.name }}</td><td class="email">{{ u.email }}</td><td>{{ u.phone }}</td><td>{{ u.role }}</td><td>{{ u.is_active|default:True }}</td><td>{% if not u.is_staff %}<form class="inline" method="post" action="{% url 'admin_user_toggle' %}">{% csrf_token %}<input type="hidden" name="user_id" value="{{ u.django_user_id }}"><button class="btn secondary">{% if u.is_active %}Disable{% else %}Enable{% endif %}</button></form><form class="inline" method="post" action="{% url 'admin_user_delete' %}" onsubmit="return confirm('Delete this user permanently?')">{% csrf_token %}<input type="hidden" name="user_id" value="{{ u.django_user_id }}"><button class="btn danger">Delete</button></form><form class="inline" method="post" action="{% url 'admin_cart_delete' %}" onsubmit="return confirm('Delete this user cart?')">{% csrf_token %}<input type="hidden" name="user_id" value="{{ u.django_user_id }}"><button class="btn secondary">Delete Cart</button></form>{% else %}<span class="muted">Admin account protected</span>{% endif %}</td></tr>{% endfor %}
+</table></section>
+
+<section class="section" id="messages"><h2>Messages: read, reply, delete</h2><table class="table"><tr><th>Sender</th><th>Subject</th><th>Message</th><th>Status</th><th>Reply</th><th>Delete</th></tr>
+{% for c in contacts %}<tr><td>{{ c.name }}<br><span class="email">{{ c.email }}</span></td><td>{{ c.subject }}</td><td>{{ c.message }}<div class="reply-history">{% if c.replies %}<b>Previous replies:</b>{% for r in c.replies %}<div>{{ r.message }}</div>{% endfor %}{% endif %}</div></td><td><form method="post" action="{% url 'admin_contact_status' %}">{% csrf_token %}<input type="hidden" name="contact_id" value="{{ c.id_str }}"><select name="status">{% for s in contact_statuses %}<option value="{{ s }}" {% if s == c.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="btn">Save</button></form></td><td><form method="post" action="{% url 'admin_contact_reply' %}">{% csrf_token %}<input type="hidden" name="contact_id" value="{{ c.id_str }}"><textarea class="reply" name="reply" placeholder="Write reply to customer..."></textarea><br><button class="btn">Send / Save Reply</button></form></td><td><form method="post" action="{% url 'admin_contact_delete' %}" onsubmit="return confirm('Delete this message?')">{% csrf_token %}<input type="hidden" name="contact_id" value="{{ c.id_str }}"><button class="btn danger">Delete</button></form></td></tr>{% endfor %}
+</table><p class="muted">Replies are stored in MongoDB. If SMTP/email settings are configured, the same reply is also emailed to the customer.</p></section>
+
+<section class="section" id="carts"><h2>Carts</h2><p>Cart records are stored in MongoDB. You can remove an individual customer's cart from the Users section.</p></section>
+</div></body></html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}OpticZone{% endblock %}</title>
+  <link rel="stylesheet" href="/files/style.css" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <script>
+    // Current logged-in user ka naam JS ko available karwaya (My Orders feature ke liye)
+    window.OPTICZONE_USER = "{{ request.user.get_username|escapejs }}";
+    window.OPTICZONE_USER_ID = "{{ request.user.id|default:'' }}";
+    window.OPTICZONE_AUTH = {% if request.user.is_authenticated %}true{% else %}false{% endif %};
+  </script>
+  <nav class="navbar">
+    <div class="logo">OpticZone</div>
+    <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+      <li><a href="{% url 'glasses' %}" class="{% if request.path == '/glasses/' %}active{% endif %}">Glasses</a></li>
+      <li><a href="{% url 'lenses' %}" class="{% if request.path == '/lenses/' %}active{% endif %}">Lenses</a></li>
+      <li><a href="{% url 'about' %}" class="{% if request.path == '/about/' %}active{% endif %}">About Us</a></li>
+      <li><a href="{% url 'contact' %}" class="{% if request.path == '/contact/' %}active{% endif %}">Contact</a></li>
+      {% if request.user.is_authenticated %}
+        <li><a href="#">{{ request.user.get_username }}</a></li>
+        <li><a href="{% url 'logout' %}">Logout</a></li>
+      {% else %}
+        <li><a href="{% url 'login' %}" class="{% if request.path == '/login/' %}active{% endif %}">Login</a></li>
+        <li><a href="{% url 'signup' %}" class="btn-signup {% if request.path == '/signup/' %}active{% endif %}">Sign Up</a></li>
+      {% endif %}
+      <li>
+        <a href="#" onclick="openOrders(); return false;" style="position:relative; display:flex; align-items:center; gap:4px;">
+          📦 My Orders
+          <span class="orders-badge" style="display:none; position:absolute; top:-8px; right:-14px; background:#e94560; color:white; border-radius:50%; width:18px; height:18px; font-size:11px; align-items:center; justify-content:center; font-weight:700;">0</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" onclick="openCart(); return false;" style="position:relative; display:flex; align-items:center; gap:4px;">
+          🛒 Cart
+          <span class="cart-badge" style="display:none; position:absolute; top:-8px; right:-14px; background:#e94560; color:white; border-radius:50%; width:18px; height:18px; font-size:11px; align-items:center; justify-content:center; font-weight:700;">0</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  {% if messages %}
+    <div class="toast-messages">
+      {% for message in messages %}
+        <div class="toast {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <p>© 2026 OpticZone. All rights reserved.</p>
+    <p><a href="{% url 'contact' %}">Contact Us</a> | <a href="{% url 'about' %}">About Us</a></p>
+  </footer>
+
+  {% block extra_scripts %}{% endblock %}
+  <div id="cartOverlay"
+     onclick="closeCart()"
+     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;">
+  </div>
+
+<div id="cartSidebar"
+     style="position:fixed;right:-400px;top:0;width:400px;height:100%;background:white;z-index:1000;overflow:auto;transition:.3s;">
+
+  <div style="padding:20px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;">
+    <h2 style="margin:0;font-size:22px;color:#1a1a2e;">🛒 Shopping Cart</h2>
+    <button onclick="closeCart()" style="background:none;border:none;font-size:24px;cursor:pointer;">✕</button>
+  </div>
+
+  <div id="cartItems" style="padding:15px;"></div>
+
+  <div style="padding:20px;border-top:1px solid #ddd;">
+    <h3 id="cartTotal" style="margin-bottom:12px;color:#e94560;">Rs. 0</h3>
+    <button onclick="checkoutCart()" class="btn-primary" style="width:100%;">Checkout</button>
+  </div>
+
+</div>
+
+<div id="ordersOverlay"
+     onclick="closeOrders()"
+     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;">
+</div>
+
+<div id="ordersSidebar"
+     style="position:fixed;right:-400px;top:0;width:400px;height:100%;background:white;z-index:1000;overflow:auto;transition:.3s;">
+
+  <div style="padding:20px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;">
+    <h2 style="margin:0;font-size:22px;color:#1a1a2e;">📦 My Orders</h2>
+    <button onclick="closeOrders()" style="background:none;border:none;font-size:24px;cursor:pointer;">✕</button>
+  </div>
+
+  <div id="ordersItems" style="padding:15px;"></div>
+
+</div>
+
+<div class="modal-overlay" id="productDetailModal" onclick="if(event.target===this) closeProductDetail()">
+  <div class="modal-box" style="max-width:460px;">
+    <img id="pdImage" src="" alt="" style="width:100%;max-height:280px;object-fit:cover;border-radius:8px;margin-bottom:15px;" />
+    <h2 id="pdName" style="margin-bottom:8px;"></h2>
+    <p id="pdPrice" style="color:#e94560;font-size:22px;font-weight:700;margin-bottom:20px;"></p>
+    <button id="pdBuyNow" class="btn-primary" style="width:100%;margin-bottom:8px;">Buy Now</button>
+    <button id="pdAddCart" class="btn-secondary" style="width:100%;border-color:#1a1a2e;color:#1a1a2e;">Add to Cart</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tryonModal">
+  <div class="modal-box" style="max-width:460px;">
+    <h2 style="color:#1a1a2e;margin-bottom:10px;">Try On Preview</h2>
+    <p id="tryonProductName" style="color:#555;font-weight:600;margin-bottom:12px;"></p>
+    <div style="margin-bottom:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;">
+      <video id="tryonVideo" autoplay playsinline muted style="display:none;width:100%;background:#000;"></video>
+      <canvas id="tryonCanvas" width="640" height="480" style="display:block;width:100%;height:auto;background:#111;"></canvas>
+    </div>
+    <p id="tryonStatus" style="font-size:13px;color:#64748b;margin-bottom:12px;">Camera access required for live try-on.</p>
+    <button onclick="closeTryOn()" class="btn-primary" style="width:100%;">Close</button>
+  </div>
+</div>
+
+<script src="/files/cart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+<script src="/files/tryon.js"></script>
+</body>
+</html>

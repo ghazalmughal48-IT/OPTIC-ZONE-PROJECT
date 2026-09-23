@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}OpticZone - Home{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-text">
+      <h1>See the World Clearly</h1>
+      <p>Premium glasses and lenses for every style and need.</p>
+      <div class="hero-buttons">
+        <a href="{% url 'glasses' %}" class="btn-primary">Shop Glasses</a>
+        <a href="{% url 'lenses' %}" class="btn-secondary">Shop Lenses</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <h2>Our Collections</h2>
+    <div class="category-cards">
+      <div class="card">
+        <img src="/files/Home page pics/glasses.jpg" alt="Glasses" />
+        <h3>Glasses</h3>
+        <p>15 premium eyeglasses for men, women and kids.</p>
+        <a href="{% url 'glasses' %}" class="btn-primary">View All</a>
+      </div>
+      <div class="card">
+        <img src="/files/Home page pics/lens.jpeg" alt="Lenses" />
+        <h3>Contact Lenses</h3>
+        <p>Daily, weekly and monthly contact lenses for Adults.</p>
+        <a href="{% url 'lenses' %}" class="btn-primary">View All</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

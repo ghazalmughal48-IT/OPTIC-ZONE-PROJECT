@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpticZone - Glasses & Lenses</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="/favicon.ico">
+</head>
+
+<body>
+
+  
+  <nav class="navbar">
+    <div class="logo">OpticZone</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="glasses.html">Glasses</a></li>
+      <li><a href="lenses.html">Lenses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li>
+        <a href="#" onclick="openCart(); return false;"
+          style="position:relative; display:flex; align-items:center; gap:4px;">
+          🛒 Cart
+          <span class="cart-badge"
+            style="display:none; position:absolute; top:-8px; right:-14px; background:#e94560; color:white; border-radius:50%; width:18px; height:18px; font-size:11px; align-items:center; justify-content:center; font-weight:700;">0</span>
+        </a>
+      </li>
+      <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+    </ul>
+  </nav>
+
+ 
+  <section class="hero">
+    <div class="hero-text">
+      <h1>See the World Clearly</h1>
+      <p>Premium glasses and lenses for every style and need.</p>
+      <div class="hero-buttons">
+        <a href="glasses.html" class="btn-primary">Shop Glasses</a>
+        <a href="lenses.html" class="btn-secondary">Shop Lenses</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="categories">
+    <h2>Our Collections</h2>
+    <div class="category-cards">
+      <div class="card">
+        <img src="/files/Home page pics/glasses.jpg " alt="Glasses" />
+        <h3>Glasses</h3>
+        <p>15 premium eyeglasses for men, women and kids.</p>
+        <a href="glasses.html" class="btn-primary">View All</a>
+      </div>
+      <div class="card">
+        <img src="/files/Home page pics/lens.jpeg" alt="Lenses" />
+        <h3>Contact Lenses</h3>
+        <p>Daily, weekly and monthly contact lenses for Adults.</p>
+        <a href="lenses.html" class="btn-primary">View All</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <div id="cartOverlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:999;"></div>
+  <div id="cartSidebar" style="position:fixed; right:-400px; top:0; width:400px; height:100vh; background:white; box-shadow:-4px 0 15px rgba(0,0,0,0.2); z-index:1000; transition:right 0.3s; overflow-y:auto;">
+    <div style="padding:20px; border-bottom:2px solid #eee;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:22px; color:#1a1a2e;">🛒 Your Cart</h2>
+        <button onclick="closeCart()" style="background:none; border:none; font-size:24px; cursor:pointer;">✕</button>
+      </div>
+    </div>
+    <div id="cartItems" style="padding:20px; min-height:200px;"></div>
+    <div style="padding:20px; border-top:2px solid #eee; background:#f9f9f9;">
+      <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:16px;">
+        <span style="font-weight:600;">Total:</span>
+        <span id="cartTotal" style="color:#e94560; font-weight:700; font-size:18px;">Rs. 0</span>
+      </div>
+      <button onclick="checkoutCart()" style="width:100%; padding:12px; background:#e94560; color:white; border:none; border-radius:6px; font-size:15px; font-weight:600; cursor:pointer; transition:background 0.3s;">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  
+  <footer class="footer">
+    <p>© 2026 OpticZone. All rights reserved.</p>
+    <p><a href="contact.html">Contact Us</a> | <a href="about.html">About Us</a></p>
+  </footer>
+
+  
+  <script src="cart.js"></script>
+
+</body>
+
+</html>

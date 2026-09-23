@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Lenses - OpticZone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  
+  <nav class="navbar">
+    <div class="logo">OpticZone</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="glasses.html">Glasses</a></li>
+      <li><a href="lenses.html" class="active">Lenses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li>
+        <a href="#" onclick="openCart(); return false;"
+          style="position:relative; display:flex; align-items:center; gap:4px;">
+          🛒 Cart
+          <span class="cart-badge"
+            style="display:none; position:absolute; top:-8px; right:-14px; background:#e94560; color:white; border-radius:50%; width:18px; height:18px; font-size:11px; align-items:center; justify-content:center; font-weight:700;">0</span>
+        </a>
+      </li>
+      <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  
+  <div class="page-header">
+    <h1>Contact Lenses</h1>
+    <p>15 high-quality lenses — daily, weekly & monthly</p>
+  </div>
+
+  
+  <section class="products-section">
+    <div class="products-grid">
+
+      <div class="product-card" onclick="openProductDetail('Daily Clear Lens', 1200, '/files/lenses/1.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/1.jpg" alt="Daily Clear Lens" />
+        <div class="product-info">
+          <h3>Daily Clear Lens</h3>
+          <div class="price">Rs. 1,200 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Daily Clear Lens', 1200, '/files/lenses/1.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Monthly Green Lens', 1500, '/files/lenses/2.jpg', '★★★★☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/2.jpg" alt="Monthly Green Lens" />
+        <div class="product-info">
+          <h3>Monthly Green Lens</h3>
+          <div class="price">Rs. 1,500 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Monthly Green Lens', 1500, '/files/lenses/2.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Blue Color Lens', 1800, '/files/lenses/3.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/3.jpg" alt="Blue Color Lens" />
+        <div class="product-info">
+          <h3>Blue Color Lens</h3>
+          <div class="price">Rs. 1,800 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Blue Color Lens', 1800, '/files/lenses/3.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Green Hazel Lens', 1600, '/files/lenses/4.jpg', '★★★★☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/4.jpg" alt="Green Hazel Lens" />
+        <div class="product-info">
+          <h3>Green Hazel Lens</h3>
+          <div class="price">Rs. 1,600 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Green Hazel Lens', 1600, '/files/lenses/4.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Grey Toric Lens', 2000, '/files/lenses/5.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/5.jpg" alt="Grey Toric Lens" />
+        <div class="product-info">
+          <h3>Grey Toric Lens</h3>
+          <div class="price">Rs. 2,000 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Grey Toric Lens', 2000, '/files/lenses/5.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card"
+        onclick="openProductDetail('Golden Cosmetic Lens', 1400, '/files/lenses/6.jpg', '★★★★☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/6.jpg" alt="Golden Cosmetic Lens" />
+        <div class="product-info">
+          <h3>Golden Cosmetic Lens</h3>
+          <div class="price">Rs. 1,400 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Golden Cosmetic Lens', 1400, '/files/lenses/6.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Honey Color Lens', 1700, '/files/lenses/7.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/7.jpg" alt="Honey Color Lens" />
+        <div class="product-info">
+          <h3>Honey Color Lens</h3>
+          <div class="price">Rs. 1,700 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Honey Color Lens', 1700, '/files/lenses/7.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Red Fantasy Lens', 1900, '/files/lenses/8.jpg', '★★★☆☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/8.jpg" alt="Red Fantasy Lens" />
+        <div class="product-info">
+          <h3>Red Fantasy Lens</h3>
+          <div class="price">Rs. 1,900 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Red Fantasy Lens', 1900, '/files/lenses/8.jpg ')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Extended Wear Lens', 2200, '/files/lenses/9.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/9.jpg" alt="Extended Wear Lens" />
+        <div class="product-info">
+          <h3>Extended Wear Lens</h3>
+          <div class="price">Rs. 2,200 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Extended Wear Lens', 2200, '/files/lenses/9.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Astigmatism Lens', 2400, '/files/lenses/10.jpg', '★★★★☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/10.jpg" alt="Astigmatism Lens" />
+        <div class="product-info">
+          <h3>Astigmatism Lens</h3>
+          <div class="price">Rs. 2,400 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Astigmatism Lens', 2400, '/files/lenses/10.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Multifocal Lens', 2800, '/files/lenses/11.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/11.jpg" alt="Multifocal Lens" />
+        <div class="product-info">
+          <h3>Multifocal Lens</h3>
+          <div class="price">Rs. 2,800 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Multifocal Lens', 2800, '/files/lenses/11.jpg ')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('UV Protection Lens', 1600, '/files/lenses/12.jpg', '★★★★☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/12.jpg" alt="UV Protection Lens" />
+        <div class="product-info">
+          <h3>UV Protection Lens</h3>
+          <div class="price">Rs. 1,600 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('UV Protection Lens', 1600, '/files/lenses/12.jpg ')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Silicon Hydrogel', 2100, '/files/lenses/13.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/13.jpg" alt="Silicon Hydrogel" />
+        <div class="product-info">
+          <h3>Silicon Hydrogel</h3>
+          <div class="price">Rs. 2,100 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Silicon Hydrogel', 2100, '/files/lenses/13.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Weekly Disposable', 1300, '/files/lenses/14.jpg', '★★★★☆')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/14.jpg" alt="Weekly Disposable" />
+        <div class="product-info">
+          <h3>Weekly Disposable</h3>
+          <div class="price">Rs. 1,300 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Weekly Disposable', 1300, '/files/lenses/14.jpg')">Add to
+            Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Ocean Green Lens', 1850, '/files/lenses/15.jpg', '★★★★★')"
+        style="cursor:pointer;">
+        <img src="/files/lenses/15.jpg" alt="Ocean Green Lens" />
+        <div class="product-info">
+          <h3>Ocean Green Lens</h3>
+          <div class="price">Rs. 1,850 / box</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Ocean Green Lens', 1850, '/files/lenses/15.jpg ')">Add to
+            Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="modal-overlay" id="productDetailModal" onclick="if(event.target===this)closeProductDetail()">
+    <div class="modal-box" style="max-width:520px; padding:0; overflow:hidden; border-radius:12px;">
+      <img id="pdImage" src="" alt="" style="width:100%;height:240px;object-fit:cover;" />
+      <div style="padding:25px;">
+        <h2 id="pdName" style="color:#1a1a2e;margin-bottom:6px;font-size:24px;"></h2>
+        <div id="pdRating" style="color:#f5a623;margin-bottom:8px;font-size:18px;"></div>
+        <div id="pdPrice" style="color:#e94560;font-size:24px;font-weight:700;margin-bottom:20px;"></div>
+        <p style="color:#666;font-size:14px;margin-bottom:20px;">✅ Quality guaranteed &nbsp;|&nbsp; 🚚 Free delivery
+          Lahore &nbsp;|&nbsp; 🔄 7-day return</p>
+        <div style="display:flex;gap:10px;">
+          <button id="pdAddCart" class="btn-cart" style="flex:1;padding:12px;font-size:15px;">🛒 Add to Cart</button>
+          <button id="pdBuyNow" class="btn-tryon" style="flex:1;padding:12px;font-size:15px;font-weight:700;">💳 Buy
+            Now</button>
+        </div>
+        <button onclick="closeProductDetail()"
+          style="width:100%;margin-top:10px;background:none;border:1px solid #ddd;padding:10px;border-radius:5px;cursor:pointer;color:#888;font-size:14px;">✕
+          Close</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="paymentModal" onclick="if(event.target===this)closePaymentModal()">
+    <div class="modal-overlay" id="paymentModal" onclick="if(event.target===this)closePaymentModal()">
+
+    <p style="color:red;font-size:20px;font-weight:bold;text-align:center;">
+        TEST LENSES MODAL
+    </p>
+
+    <div class="modal-box" style="max-width:460px;">
+    <div class="modal-box" style="max-width:460px;">
+      <h2 style="color:#1a1a2e;margin-bottom:5px;">💳 Payment</h2>
+      <p id="payProductName" style="color:#555;font-weight:600;font-size:15px;"></p>
+      <p id="payProductPrice" style="color:#e94560;font-size:22px;font-weight:700;margin-bottom:20px;"></p>
+
+      <div style="background:#f8f9fa;border-radius:8px;padding:18px;margin-bottom:15px;">
+        <p style="font-weight:700;color:#1a1a2e;margin-bottom:14px;font-size:15px;">💳 Card Payment</p>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Cardholder Name</label>
+          <input type="text"
+            id="mcCardName"
+            placeholder="Name on card"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Card Number</label>
+          <input type="text"
+            id="mcCardNumber"
+            placeholder="5XXX-XXXX-XXXX-XXXX"
+            maxlength="19"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:12px;">
+          <div style="flex:1;">
+            <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Expiry (MM/YY)</label>
+            <input type="text"
+              id="mcExpiry"
+              placeholder="MM/YY"
+              maxlength="5"
+              style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">CVV</label>
+            <input type="password"
+              id="mcCVV"
+              placeholder="123"
+              maxlength="4"
+              style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+          </div>
+        </div>
+      </div>
+      <div style="background:#f8f9fa;border-radius:8px;padding:18px;margin-bottom:15px;">
+        <p style="font-weight:700;color:#1a1a2e;margin-bottom:14px;font-size:15px;">🚚 Shipping Details</p>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Country</label>
+          <input type="text"
+            id="shipCountry"
+            placeholder="e.g. Pakistan"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Phone Number</label>
+          <input type="text"
+            id="shipPhone"
+            placeholder="03XX-XXXXXXX"
+            maxlength="20"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Complete Address</label>
+          <textarea
+            id="shipAddress"
+            placeholder="House #, Street, City, Postal Code"
+            rows="3"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;resize:vertical;"></textarea>
+        </div>
+      </div>
+
+      <button onclick="confirmPayment()"
+        style="width:100%;background:#e94560;color:white;border:none;padding:13px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;">
+        ✅ Confirm Payment
+      </button>
+      <button onclick="closePaymentModal()"
+        style="width:100%;background:none;border:1px solid #ddd;padding:10px;border-radius:6px;cursor:pointer;color:#888;margin-top:8px;font-size:14px;">Cancel</button>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box" style="max-width:360px;text-align:center;">
+      <div style="font-size:65px;margin-bottom:15px;">🎉</div>
+      <h2 style="color:#1a1a2e;margin-bottom:10px;">Order Confirmed!</h2>
+      <p style="color:#555;line-height:1.6;">Your Order has been added successfully.<br>We will contact you soon!</p>
+      <div style="margin-top:15px;font-size:13px;color:#aaa;">Yeh window automatically band ho jaegi...</div>
+    </div>
+  </div>
+
+  
+  <div id="cartOverlay" onclick="closeCart()"
+    style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;">
+  </div>
+  <div id="cartSidebar"
+    style="position:fixed;top:0;right:-420px;width:400px;height:100%;background:white;z-index:1001;box-shadow:-4px 0 20px rgba(0,0,0,0.15);transition:right 0.3s ease;display:flex;flex-direction:column;">
+    <div
+      style="background:#1a1a2e;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;font-size:18px;">🛒 My Cart</h3>
+      <button onclick="closeCart()"
+        style="background:none;border:none;color:white;font-size:24px;cursor:pointer;line-height:1;">×</button>
+    </div>
+    <div id="cartItems" style="flex:1;overflow-y:auto;padding:15px;"></div>
+    <div style="padding:15px;border-top:2px solid #eee;background:white;">
+      <div
+        style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:15px;color:#1a1a2e;">
+        <span>Total:</span>
+        <span id="cartTotal" style="color:#e94560;">Rs. 0</span>
+      </div>
+      <button onclick="checkoutCart()"
+        style="width:100%;background:#e94560;color:white;border:none;padding:13px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;">
+        💳 Checkout
+      </button>
+    </div>
+  </div>
+
+  <style>
+    #cartSidebar.open {
+      right: 0 !important;
+    }
+
+    .pay-tab {
+      transition: all 0.2s;
+    }
+
+    .pay-tab.active {
+      background: #e94560 !important;
+      color: white !important;
+      border-color: #e94560 !important;
+    }
+  </style>
+
+  
+  <footer class="footer">
+    <p>© 2026 OpticZone. All rights reserved.</p>
+    <p><a href="contact.html">Contact Us</a> | <a href="about.html">About Us</a></p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+
+</html>

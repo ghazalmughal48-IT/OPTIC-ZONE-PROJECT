@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glasses - OpticZone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  
+  <nav class="navbar">
+    <div class="logo">OpticZone</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="glasses.html" class="active">Glasses</a></li>
+      <li><a href="lenses.html">Lenses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li>
+        <a href="#" onclick="openCart(); return false;"
+          style="position:relative; display:flex; align-items:center; gap:4px;">
+          🛒 Cart
+          <span class="cart-badge"
+            style="display:none; position:absolute; top:-8px; right:-14px; background:#e94560; color:white; border-radius:50%; width:18px; height:18px; font-size:11px; align-items:center; justify-content:center; font-weight:700;">0</span>
+        </a>
+      </li>
+      <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+    </ul>
+  </nav>
+
+  
+  <div class="page-header">
+    <h1>Eyeglasses Collection</h1>
+    <p>15 premium styles for every face and personality</p>
+  </div>
+
+  
+  <section class="products-section">
+    <div class="products-grid">
+
+      <div class="product-card" onclick="openProductDetail('Classic Black Frame', 2500, 'White Bg/1.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/1.jpg" alt="Classic Black Frame" />
+        <div class="product-info">
+          <h3>Classic Black Frame</h3>
+          <div class="price">Rs. 2,500</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Classic Black Frame', 2500, '/files/White Bg/1.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Classic Black Frame', '/files/White Bg/1.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Black Wooden Style', 3200, '/files/White Bg/2.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/2.jpg" alt="Black Wooden Style" />
+        <div class="product-info">
+          <h3>Black Wooden Style</h3>
+          <div class="price">Rs. 3,200</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Black Wooden Style', 3200, '/files/White Bg/2.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Black Wooden Style', '/files/White Bg/2.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Round Platinium Frame', 4000, '/files/White Bg/3.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/3.jpg" alt="Round Platinium Frame" />
+        <div class="product-info">
+          <h3>Round Platinium Frame</h3>
+
+          <div class="price">Rs. 4,000</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Round Platinium Frame', 4000, '/files/White Bg/3.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Round Platinium Frame', '/files/White Bg/3.jpg')">Try
+            On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Aura Farm Glasses', 2800, '/files/White Bg/4.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/4.jpg" alt="Aura Farm Glasses" />
+        <div class="product-info">
+          <h3>Aura Farm Glasses</h3>
+          <div class="price">Rs. 2,800</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Aura Farm Glasses', 2800, '/files/White Bg/4.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Aura Farm Glasses', '/files/White Bg/4.jpg ')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Aviator Black', 3500, '/files/White Bg/5.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/5.jpg" alt="Aviator Black" />
+        <div class="product-info">
+          <h3>Aviator Black</h3>
+          <div class="price">Rs. 3,500</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Aviator Black', 3500, '/files/White Bg/5.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Aviator Black', '/files/White Bg/5.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Tortoise Shell', 3800, '/files/White Bg/6.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/6.jpg" alt="Tortoise Shell" />
+        <div class="product-info">
+          <h3>Tortoise Shell</h3>
+          <div class="price">Rs. 3,800</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Tortoise Shell', 3800, '/files/White Bg/6.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Tortoise Shell', '/files/White Bg/6.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Black Cat Eye', 2200, '/files/White Bg/7.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/7.jpg" alt="Black Cat Eye" />
+        <div class="product-info">
+          <h3>Black Cat Eye</h3>
+          <div class="price">Rs. 2,200</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Black Cat Eye', 2200, '/files/White Bg/7.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Black Cat Eye', '/files/White Bg/7.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Full Rim Black', 1800, '/files/White Bg/8.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/8.jpg" alt="Full Rim Black" />
+        <div class="product-info">
+          <h3>Full Rim Black</h3>
+          <div class="price">Rs. 1,800</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Full Rim Black', 1800, '/files/White Bg/8.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Full Rim Black', '/files/White Bg/8.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Half Rim Brown', 2100, '/files/White Bg/9.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/9.jpg" alt="Half Rim Brown" />
+        <div class="product-info">
+          <h3>Half Rim Brown</h3>
+          <div class="price">Rs. 2,100</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Half Rim Brown', 2100, '/files/White Bg/9.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Half Rim Brown', '/files/White Bg/9.jpg ')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Slim Metal Frame', 4500, '/files/White Bg/10.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/10.jpg" alt="Slim Metal Frame" />
+        <div class="product-info">
+          <h3>Slim Metal Frame</h3>
+          <div class="price">Rs. 4,500</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Slim Metal Frame', 4500, '/files/White Bg/10.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Slim Metal Frame', '/files/White Bg/10.jpg ')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Square Black Frame', 2700, '/files/White Bg/11.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/11.jpg" alt="Square Black Frame" />
+        <div class="product-info">
+          <h3>Square Black Frame</h3>
+          <div class="price">Rs. 2,700</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Square Black Frame', 2700, '/files/White Bg/11.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Square Black Frame', '/files/White Bg/11.jpg ')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Oval Rose Gold', 3900, '/files/White Bg/12.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/12.jpg" alt="Oval Rose Gold" />
+        <div class="product-info">
+          <h3>Oval Rose Gold</h3>
+          <div class="price">Rs. 3,900</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Oval Rose Gold', 3900, '/files/White Bg/12.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Oval Rose Gold', '/files/White Bg/12.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Rectangular Transparent', 2300, '/files/White Bg/13.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/13.jpg" alt="Rectangular Transparent" />
+        <div class="product-info">
+          <h3>Rectangular Transparent</h3>
+          <div class="price">Rs. 2,300</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Rectangular Transparent', 2300, '/files/White Bg/13.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Rectangular Transparent', '/files/White Bg/13.jpg')">Try
+            On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Brown Edge Frame', 1500, '/files/White Bg/14.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/14.jpg" alt="Brown Edge Frame" />
+        <div class="product-info">
+          <h3>Brown Edge Frame</h3>
+          <div class="price">Rs. 1,500</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Brown Edge Frame', 1500, '/files/White Bg/14.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Brown Edge  Frame', '/files/White Bg/14.jpg')">Try On</button>
+        </div>
+      </div>
+
+      <div class="product-card" onclick="openProductDetail('Titanium Lightweight', 6000, '/files/White Bg/15.jpg')"
+        style="cursor:pointer;">
+        <img src="/files/White Bg/15.jpg" alt="Titanium Lightweight" />
+        <div class="product-info">
+          <h3>Titanium Lightweight</h3>
+          <div class="price">Rs. 6,000</div>
+        </div>
+        <div class="product-buttons" onclick="event.stopPropagation()">
+          <button class="btn-cart" onclick="addToCart('Titanium Lightweight', 6000, '/files/White Bg/15.jpg')">Add to
+            Cart</button>
+          <button class="btn-tryon" onclick="openTryOn('Titanium Lightweight', '/files/White Bg/15.jpg   ')">Try
+            On</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <div class="modal-overlay" id="tryonModal">
+    <div class="modal-box" style="max-width:460px;">
+      <h2 style="color:#1a1a2e;margin-bottom:10px;">Try On Preview</h2>
+      <p id="tryonProductName" style="color:#555;font-weight:600;margin-bottom:12px;"></p>
+      <div style="margin-bottom:12px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#f8fafc;">
+        <video id="tryonVideo" autoplay playsinline muted style="display:none;width:100%;background:#000;"></video>
+        <canvas id="tryonCanvas" width="640" height="480" style="display:block;width:100%;height:auto;background:#111;"></canvas>
+      </div>
+      <p id="tryonStatus" style="font-size:13px;color:#64748b;margin-bottom:12px;">Camera access required for live try-on.</p>
+      <button onclick="closeTryOn()" class="btn-close" style="background:#e94560;color:white;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="productDetailModal" onclick="if(event.target===this)closeProductDetail()">
+    <div class="modal-box" style="max-width:520px; padding:0; overflow:hidden; border-radius:12px;">
+      <img id="pdImage" src="" alt="" style="width:100%;height:240px;object-fit:cover;" />
+      <div style="padding:25px;">
+        <h2 id="pdName" style="color:#1a1a2e;margin-bottom:6px;font-size:24px;"></h2>
+        <div id="pdRating" style="color:#f5a623;margin-bottom:8px;font-size:18px;"></div>
+        <div id="pdPrice" style="color:#e94560;font-size:24px;font-weight:700;margin-bottom:20px;"></div>
+        <p style="color:#666;font-size:14px;margin-bottom:20px;">✅ Quality guaranteed &nbsp;|&nbsp; 🚚 Free delivery
+          Lahore &nbsp;|&nbsp; 🔄 7-day return</p>
+        <div style="display:flex;gap:10px;">
+          <button id="pdAddCart" class="btn-cart" style="flex:1;padding:12px;font-size:15px;">🛒 Add to Cart</button>
+          <button id="pdBuyNow" class="btn-tryon" style="flex:1;padding:12px;font-size:15px;font-weight:700;">💳 Buy
+            Now</button>
+        </div>
+        <button onclick="closeProductDetail()"
+          style="width:100%;margin-top:10px;background:none;border:1px solid #ddd;padding:10px;border-radius:5px;cursor:pointer;color:#888;font-size:14px;">✕
+          Close</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="paymentModal" onclick="if(event.target===this)closePaymentModal()">
+    <div class="modal-box" style="max-width:460px;">
+      <h2 style="color:#1a1a2e;margin-bottom:5px;">💳 Payment</h2>
+      <p id="payProductName" style="color:#555;font-weight:600;font-size:15px;"></p>
+      <p id="payProductPrice" style="color:#e94560;font-size:22px;font-weight:700;margin-bottom:20px;"></p>
+
+      <div style="background:#f8f9fa;border-radius:8px;padding:18px;margin-bottom:15px;">
+        <p style="font-weight:700;color:#1a1a2e;margin-bottom:14px;font-size:15px;">💳 Card Payment</p>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Cardholder Name</label>
+          <input type="text"
+            id="mcCardName"
+            placeholder="Name on card"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Card Number</label>
+          <input type="text"
+            id="mcCardNumber"
+            placeholder="5XXX-XXXX-XXXX-XXXX"
+            maxlength="19"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:12px;">
+          <div style="flex:1;">
+            <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Expiry (MM/YY)</label>
+            <input type="text"
+              id="mcExpiry"
+              placeholder="MM/YY"
+              maxlength="5"
+              style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+          </div>
+          <div style="flex:1;">
+            <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">CVV</label>
+            <input type="password"
+              id="mcCVV"
+              placeholder="123"
+              maxlength="4"
+              style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+          </div>
+        </div>
+      </div>
+      <div style="background:#f8f9fa;border-radius:8px;padding:18px;margin-bottom:15px;">
+        <p style="font-weight:700;color:#1a1a2e;margin-bottom:14px;font-size:15px;">🚚 Shipping Details</p>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Country</label>
+          <input type="text"
+            id="shipCountry"
+            placeholder="e.g. Pakistan"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Phone Number</label>
+          <input type="text"
+            id="shipPhone"
+            placeholder="03XX-XXXXXXX"
+            maxlength="20"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;" />
+        </div>
+        <div>
+          <label style="font-size:13px;font-weight:600;color:#444;display:block;margin-bottom:5px;">Complete Address</label>
+          <textarea
+            id="shipAddress"
+            placeholder="House #, Street, City, Postal Code"
+            rows="3"
+            style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;resize:vertical;"></textarea>
+        </div>
+      </div>
+
+      <button onclick="confirmPayment()"
+        style="width:100%;background:#e94560;color:white;border:none;padding:13px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;">
+        ✅ Confirm Payment
+      </button>
+      <button onclick="closePaymentModal()"
+        style="width:100%;background:none;border:1px solid #ddd;padding:10px;border-radius:6px;cursor:pointer;color:#888;margin-top:8px;font-size:14px;">Cancel</button>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box" style="max-width:360px;text-align:center;">
+      <div style="font-size:65px;margin-bottom:15px;">🎉</div>
+      <h2 style="color:#1a1a2e;margin-bottom:10px;">Order Confirmed!</h2>
+      <p style="color:#555;line-height:1.6;">Apka order successfully place ho gaya hai.<br>Hum jald aapse contact
+        karenge!</p>
+      <div style="margin-top:15px;font-size:13px;color:#aaa;">Yeh window automatically band ho jaegi...</div>
+    </div>
+  </div>
+
+  
+  <div id="cartOverlay" onclick="closeCart()"
+    style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;">
+  </div>
+  <div id="cartSidebar"
+    style="position:fixed;top:0;right:-420px;width:400px;height:100%;background:white;z-index:1001;box-shadow:-4px 0 20px rgba(0,0,0,0.15);transition:right 0.3s ease;display:flex;flex-direction:column;">
+    <div
+      style="background:#1a1a2e;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;font-size:18px;">🛒 Mera Cart</h3>
+      <button onclick="closeCart()"
+        style="background:none;border:none;color:white;font-size:24px;cursor:pointer;line-height:1;">×</button>
+    </div>
+    <div id="cartItems" style="flex:1;overflow-y:auto;padding:15px;"></div>
+    <div style="padding:15px;border-top:2px solid #eee;background:white;">
+      <div
+        style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:15px;color:#1a1a2e;">
+        <span>Total:</span>
+        <span id="cartTotal" style="color:#e94560;">Rs. 0</span>
+      </div>
+      <button onclick="checkoutCart()"
+        style="width:100%;background:#e94560;color:white;border:none;padding:13px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;">
+        💳 Checkout
+      </button>
+    </div>
+  </div>
+
+  <style>
+    #cartSidebar.open {
+      right: 0 !important;
+    }
+
+    .pay-tab {
+      transition: all 0.2s;
+    }
+
+    .pay-tab.active {
+      background: #e94560 !important;
+      color: white !important;
+      border-color: #e94560 !important;
+    }
+  </style>
+
+  
+  <footer class="footer">
+    <p>© 2026 OpticZone. All rights reserved.</p>
+    <p><a href="contact.html">Contact Us</a> | <a href="about.html">About Us</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="/files/tryon.js"></script>
+  <script src="/files/cart.js"></script>
+</body>
+
+</html>
