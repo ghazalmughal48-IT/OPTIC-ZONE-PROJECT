@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: optic-zone-project
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --no-input
+    startCommand: gunicorn opticzone_backend.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: optic-zone-project.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://optic-zone-project.onrender.com
+      - key: MONGO_DB_NAME
+        value: opticzone_db
+      - key: MONGO_URI
+        sync: false
